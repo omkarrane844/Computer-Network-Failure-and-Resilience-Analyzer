@@ -1,137 +1,181 @@
-# Project Documentation
-## Computer Network Failure and Resilience Analyzer
+# 🌐 Computer Network Failure and Resilience Analyzer
 
-### 1. Introduction
+A Python-based application that analyzes computer network connectivity, simulates network failures, and evaluates network resilience using graph algorithms.
 
-Computer networks connect devices through communication links. Router or link failures can affect network connectivity.
+The project provides an interactive **Streamlit dashboard** to explore network topology, identify critical routers and links, and compare the impact of different failure scenarios.
 
-This project uses graph algorithms to analyze network structure, simulate failures, and evaluate network resilience.
+## 📌 Project Overview
 
-The application provides an interactive Streamlit dashboard to explore network topology, analyze connectivity, and compare failure scenarios.
+Computer networks consist of interconnected devices and communication links. When a router or communication link fails, network connectivity may be affected.
 
-### 2. Problem Statement
+This project uses graph theory and algorithms to understand network structure and evaluate how failures affect connectivity.
 
-Network administrators need to identify disconnected devices and understand which routers or communication links have the greatest impact when failures occur.
+## 🎯 Objectives
 
-The project analyzes network connectivity and evaluates how different router and communication link failures affect the network.
-
-### 3. System Objectives
-
-- Analyze network topology.
-- Identify connected components.
-- Find shortest paths.
-- Implement BFS and DFS traversal.
-- Simulate router failures.
-- Simulate communication link failures.
+- Model computer networks using graphs.
+- Analyze network connectivity and connected components.
+- Implement Breadth First Search (BFS) and Depth First Search (DFS).
+- Find shortest paths between network devices.
+- Simulate router and communication link failures.
 - Identify articulation points and bridges.
-- Compare different network failure scenarios.
-- Evaluate network resilience.
+- Compare network resilience under different failure scenarios.
 - Compare Tarjan's algorithm with repeated graph traversal.
 
-### 4. Dataset Description
+## ✨ Features
 
-Dataset: AS-20000102
+1. **Network Overview** – View nodes, edges, connected components, and isolated devices.
+2. **Network Visualization** – Visualize network topology.
+3. **BFS and DFS Traversal** – Explore network nodes using graph traversal algorithms.
+4. **Shortest Path Analysis** – Find the shortest path between two nodes.
+5. **Node Failure Simulation** – Analyze the impact of router failures.
+6. **Edge Failure Simulation** – Analyze the impact of communication link failures.
+7. **Resilience Scenario Comparison** – Compare multiple router and link failure scenarios.
+8. **Critical Point Analysis** – Identify articulation points and bridges using Tarjan's algorithm.
+9. **Performance Analysis** – Compare Tarjan's algorithm with repeated graph traversal.
 
-Source: Stanford Network Analysis Project (SNAP)
+## 🛠️ Technologies Used
 
-Network type: Undirected graph
+- Python
+- NetworkX
+- Streamlit
+- Matplotlib
+- Pandas
+- Pytest
 
-Nodes: 6,474
+## 📊 Dataset
 
-Edges: 13,895
+**Source:** Stanford Network Analysis Project (SNAP)
 
-### 5. Algorithms Used
+**Dataset:** AS-20000102 Autonomous Systems Graph
 
-**Breadth First Search (BFS):**
+| Property | Value |
+|---|---:|
+| Network Type | Undirected Graph |
+| Total Nodes | 6,474 |
+| Total Edges | 13,895 |
 
-Traverses the graph level by level.
+## 🧠 DSA Concepts
 
-**Depth First Search (DFS):**
+- Graphs
+- Breadth First Search (BFS)
+- Depth First Search (DFS)
+- Connected Components
+- Shortest Path
+- Graph Connectivity
+- Articulation Points
+- Bridges
+- Tarjan's Algorithm
+- Failure Simulation
 
-Explores graph branches before backtracking.
+## 📁 Project Structure
 
-**Shortest Path:**
+```text
+Computer Network Failure and Resilience Analyzer/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── docs/
+├── results/
+├── src/
+│   ├── topology/
+│   ├── traversal/
+│   ├── connectivity/
+│   ├── failure_simulation/
+│   └── interface/
+├── tests/
+├── app.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
-Finds a route between selected network devices.
+## ⚙️ Installation and Setup
 
-**Connected Components:**
+### 1. Clone the Repository
 
-Identifies separate connected groups in a network.
+```bash
+git clone https://github.com/omkarrane844/Computer-Network-Failure-and-Resilience-Analyzer.git
+```
 
-**Tarjan's Algorithm:**
+### 2. Navigate to the Project Folder
 
-Identifies articulation points and bridges efficiently.
+```bash
+cd Computer-Network-Failure-and-Resilience-Analyzer
+```
 
-### 6. Failure Simulation
+### 3. Create a Virtual Environment
 
-**Node Failure:**
+```bash
+python -m venv venv
+```
 
-Removes a selected router and analyzes the resulting network connectivity.
+### 4. Activate the Virtual Environment
 
-**Edge Failure:**
+**Windows PowerShell:**
 
-Removes a communication link and checks whether alternate paths maintain connectivity.
+```powershell
+.\venv\Scripts\Activate.ps1
+```
 
-**Resilience Scenario Comparison:**
+### 5. Install Dependencies
 
-Allows users to select multiple routers and communication links for failure analysis.
+```bash
+python -m pip install -r requirements.txt
+```
 
-Each selected failure scenario is evaluated independently against the original network.
+### 6. Run the Streamlit Application
 
-The comparison displays:
+```bash
+streamlit run app.py
+```
 
-- Network components before and after failure.
-- Change in the number of connected components.
-- Largest connected component before and after failure.
-- Change in largest component size.
-- Network connectivity status after failure.
+The application will open in your browser, usually at:
 
-### 7. Performance Comparison
+```text
+http://localhost:8501
+```
 
-Tarjan's algorithm is compared with repeated graph traversal using a smaller test graph.
+## 🧪 Testing
 
-Both algorithms produced matching articulation point and bridge results in the recorded experiment.
+Run all automated unit tests:
 
-The performance comparison measures the execution time of both approaches.
+```bash
+python -m pytest tests/ -v
+```
 
-### 8. Dashboard
+Run the network visualization test separately:
 
-The Streamlit dashboard provides the following features:
+```bash
+python -m tests.test_visualization
+```
 
-1. Network Overview
-2. Network Topology Visualization
-3. BFS and DFS Traversal
-4. Shortest Path Analysis
-5. Failure Simulation
-6. Resilience Scenario Comparison
-7. Critical Point Analysis
-8. Performance Comparison
+**Recorded Test Result:** 29 automated tests passed.
 
-The dashboard allows users to interact with the network and explore the impact of different failure scenarios.
+## ⚡ Performance Analysis
 
-### 9. Testing
+The project compares Tarjan's algorithm with repeated graph traversal for identifying articulation points and bridges.
 
-The project includes automated unit tests using Pytest.
+The performance comparison checks whether both approaches produce matching results on the selected test graph.
 
-The tests cover:
+## 🖥️ Dashboard Modules
 
-- Dataset loading.
-- BFS and DFS traversal.
-- Network connectivity.
-- Shortest path.
-- Node and edge failure simulation.
-- Resilience scenario comparison.
-- Critical point detection.
-- Performance comparison.
+The Streamlit dashboard includes:
 
-The recorded final test run completed with 29 passed tests.
+- Network Overview
+- Network Visualization
+- BFS and DFS Traversal
+- Shortest Path
+- Failure Simulation
+- Resilience Scenario Comparison
+- Critical Points
+- Performance Analysis
 
-The network visualization test also completed successfully and generated the network topology image.
+## 🏁 Conclusion
 
-### 10. Conclusion
+The Computer Network Failure and Resilience Analyzer demonstrates how graph algorithms can be applied to computer network analysis.
 
-The project demonstrates how graph algorithms can help analyze computer network connectivity and resilience.
+It helps identify critical routers and communication links, simulate network failures, analyze connectivity changes, and evaluate network resilience through an interactive dashboard.
 
-It identifies critical routers and communication links, simulates network failures, and evaluates their impact on connectivity.
+---
 
-The application provides an interactive dashboard for exploring network topology, comparing failure scenarios, and analyzing algorithm performance.
+**Developed using Python, NetworkX, and Streamlit.**
